@@ -1,0 +1,27 @@
+class Solution {
+public:
+    bool isValidSudoku(vector<vector<char>>& board) {
+        vector<unordered_set<char>> seenInRow(board.size());
+        vector<unordered_set<char>> seenInCol(board[0].size());
+        vector<unordered_set<char>> seenInBox(board.size());
+
+        for (int i = 0; i < board.size(); i++)
+        {
+            for (int j = 0; j < board[0].size(); j++)
+            {
+                char c = board[i][j];
+                if (c == '.') continue;
+
+                int boxIndex = (i / 3) * 3 + (j / 3);
+
+                if (seenInRow[i].contains(c) || seenInCol[j].contains(c) || seenInBox[boxIndex].contains(c)) return false;
+                seenInRow[i].insert(c);
+                seenInCol[j].insert(c);
+                seenInBox[boxIndex].insert(c);
+            }
+        }
+
+        return true;
+
+    }
+};
